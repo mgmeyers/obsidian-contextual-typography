@@ -28,9 +28,9 @@ function getEmbedType(node: HTMLElement) {
 
   const ext = src.split(".").pop()?.toLowerCase();
 
-  if (imageExt.contains(ext)) return "image";
-  if (audioExt.contains(ext)) return "audio";
-  if (videoExt.contains(ext)) return "video";
+  if (imageExt.includes(ext)) return "image";
+  if (audioExt.includes(ext)) return "audio";
+  if (videoExt.includes(ext)) return "video";
   if (/#\^[^\^]+$/.test(src)) return "block";
   if (/#[^#]+$/.test(src)) return "heading";
 
@@ -197,7 +197,7 @@ export default class ContextualTypography extends Plugin {
     this.registerMarkdownPostProcessor(tagNode);
   }
 
-  unload() {
+  onunload() {
     document.body.classList.remove("contextual-typography");
   }
 }
