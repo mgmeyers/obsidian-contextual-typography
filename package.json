@@ -2,14 +2,19 @@
   "name": "obsidian-contextual-typography",
   "version": "1.0.0",
   "description": "This plugin adds a data-tag-name attribute to all top-level divs in preview mode containing the child's tag name, allowing contextual typography styling.",
+  "keywords": [],
+  "license": "MIT",
+  "author": "",
   "main": "main.js",
   "scripts": {
     "dev": "rollup --config rollup.config.js -w",
-    "build": "rollup --config rollup.config.js --environment BUILD:production"
+    "build": "rollup --config rollup.config.js --environment BUILD:production && mv main.js /Users/zhaihao/Code/ORISON/.obsidian/plugins/obsidian-contextual-typography/"
   },
-  "keywords": [],
-  "author": "",
-  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^8.2.0",
+    "obsidian": "^0.12.11",
+    "rollup-plugin-copy": "^3.4.0"
+  },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^15.1.0",
     "@rollup/plugin-node-resolve": "^9.0.0",
@@ -17,11 +22,17 @@
     "@types/node": "^14.14.2",
     "rollup": "^2.32.1",
     "tslib": "^2.0.3",
-    "typescript": "^4.0.3"
+    "typescript": "^4.0.3",
+    "vite-plus": "catalog:"
   },
-  "dependencies": {
-    "dotenv": "^8.2.0",
-    "obsidian": "^0.12.11",
-    "rollup-plugin-copy": "^3.4.0"
+  "resolutions": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@0.3.1"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "yarn",
+      "version": "4.19.0",
+      "onFail": "download"
+    }
   }
 }

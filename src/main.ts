@@ -28,9 +28,9 @@ function getEmbedType(node: HTMLElement) {
 
   const ext = src.split(".").pop()?.toLowerCase();
 
-  if (imageExt.contains(ext)) return "image";
-  if (audioExt.contains(ext)) return "audio";
-  if (videoExt.contains(ext)) return "video";
+  if (imageExt.includes(ext)) return "image";
+  if (audioExt.includes(ext)) return "audio";
+  if (videoExt.includes(ext)) return "video";
   if (/#\^[^\^]+$/.test(src)) return "block";
   if (/#[^#]+$/.test(src)) return "heading";
 
@@ -79,8 +79,7 @@ function fixMarkdownLinkEmbeds(node: HTMLElement) {
           return;
         } else {
           n.childNodes.forEach((pn) => {
-            if (pn.nodeName !== "BR" && pn.nodeValue !== "\n")
-              childNodes.push(pn);
+            if (pn.nodeName !== "BR" && pn.nodeValue !== "\n") childNodes.push(pn);
           });
           return;
         }
@@ -90,10 +89,7 @@ function fixMarkdownLinkEmbeds(node: HTMLElement) {
       }
     }
 
-    if (
-      n.nodeType === 1 &&
-      (n as HTMLElement).classList?.contains("internal-embed")
-    ) {
+    if (n.nodeType === 1 && (n as HTMLElement).classList?.contains("internal-embed")) {
       containsNakedEmbed = true;
     }
 
@@ -108,9 +104,7 @@ function fixMarkdownLinkEmbeds(node: HTMLElement) {
       p.append(c);
 
       const nodeIsEmbed =
-        c.nodeType === 1 &&
-        !!(c as HTMLElement).getAttribute("src") &&
-        i < arr.length - 1;
+        c.nodeType === 1 && !!(c as HTMLElement).getAttribute("src") && i < arr.length - 1;
 
       const nodeIsTextFollowedByEmbed =
         c.nodeType === 3 &&
@@ -142,14 +136,10 @@ function tagNode(node: Node, ctx: MarkdownPostProcessorContext) {
 
     const childEl = node.firstChild as HTMLElement;
 
-    Object.keys(childEl.dataset).forEach(
-      (k) => (nodeEl.dataset[k] = childEl.dataset[k])
-    );
+    Object.keys(childEl.dataset).forEach((k) => (nodeEl.dataset[k] = childEl.dataset[k]));
 
     nodeEl.findAll("a.tag").forEach((tagEl) => {
-      const tag = (tagEl as HTMLAnchorElement).innerText
-        .slice(1)
-        .replace("/", "");
+      const tag = (tagEl as HTMLAnchorElement).innerText.slice(1).replace("/", "");
       nodeEl.addClass(`tag-${tag}`);
     });
 
@@ -182,9 +172,7 @@ function tagNode(node: Node, ctx: MarkdownPostProcessorContext) {
       const child = children[i];
 
       child.findAll("a.tag").forEach((tagEl) => {
-        const tag = (tagEl as HTMLAnchorElement).innerText
-          .slice(1)
-          .replace("/", "");
+        const tag = (tagEl as HTMLAnchorElement).innerText.slice(1).replace("/", "");
         child.addClass(`tag-${tag}`);
       });
     }
@@ -197,7 +185,7 @@ export default class ContextualTypography extends Plugin {
     this.registerMarkdownPostProcessor(tagNode);
   }
 
-  unload() {
+  onunload() {
     document.body.classList.remove("contextual-typography");
   }
 }
